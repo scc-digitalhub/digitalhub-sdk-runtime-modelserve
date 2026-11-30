@@ -19,23 +19,3 @@ from digitalhub_runtime_modelserve.entities.model.huggingface.crud import regist
 from digitalhub_runtime_modelserve.entities.model.mlflow.crud import log_mlflow, register_mlflow
 from digitalhub_runtime_modelserve.entities.model.ollama.crud import register_ollama
 from digitalhub_runtime_modelserve.entities.model.sklearn.crud import log_sklearn, register_sklearn
-
-__all__ = [
-    "entity_plugins",
-    "log_mlflow",
-    "log_sklearn",
-    "new_function_kubeaiservespeechtotext",
-    "new_function_kubeaiservetext",
-    "new_function_mlflowserve",
-    "new_function_ollamaserve",
-    "new_function_sglangserve",
-    "new_function_sklearnserve",
-    "new_function_teiserve",
-    "new_function_vllmservepooling",
-    "new_function_vllmservespeech",
-    "new_function_vllmservetext",
-    "register_huggingface",
-    "register_mlflow",
-    "register_ollama",
-    "register_sklearn",
-]

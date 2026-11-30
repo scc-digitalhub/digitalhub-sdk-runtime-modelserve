@@ -9,14 +9,6 @@
         "lineCount": 1
       }
     ],
-    "digitalhub_runtime_modelserve/entities/function/mlflowserve/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 13
-      }
-    ],
     "digitalhub_runtime_modelserve/entities/function/mlflowserve/entity.py": [
       {
         "rule": "incompatible-mutable-override",

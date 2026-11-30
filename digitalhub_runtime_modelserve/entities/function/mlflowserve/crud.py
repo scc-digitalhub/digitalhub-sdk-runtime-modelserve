@@ -43,7 +43,7 @@ def new_function_mlflowserve(
     )
     ```
     """
-    return new_function(
+    function = new_function(
         project=project,
         name=name,
         kind=EntityKinds.FUNCTION_MLFLOWSERVE.value,
@@ -56,3 +56,4 @@ def new_function_mlflowserve(
         model_name=model_name,
         image=image,
     )
+    return typing.cast("FunctionMlflowserve", function)

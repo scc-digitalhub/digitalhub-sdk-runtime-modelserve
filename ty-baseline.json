@@ -9,14 +9,6 @@
         "lineCount": 1
       }
     ],
-    "digitalhub_runtime_modelserve/entities/function/mlflowserve/entity.py": [
-      {
-        "rule": "incompatible-mutable-override",
-        "startColumn": 8,
-        "endColumn": 17,
-        "lineCount": 1
-      }
-    ],
     "digitalhub_runtime_modelserve/entities/run/kubeaiserve_run/spec.py": [
       {
         "rule": "incompatible-attribute-override",

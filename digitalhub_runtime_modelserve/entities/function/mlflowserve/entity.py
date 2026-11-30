@@ -4,23 +4,12 @@
 
 from __future__ import annotations
 
-import typing
-
 from digitalhub.plugins import ExecutableBuildMixin, Function
 
-if typing.TYPE_CHECKING:
-    from digitalhub.plugins import Status
-
-    from digitalhub_runtime_modelserve.entities.function.modelserve.spec import FunctionSpecModelserve
+from digitalhub_runtime_modelserve.entities.function.modelserve.spec import FunctionSpecModelserve
 
 
-class FunctionMlflowserve(ExecutableBuildMixin, Function):
+class FunctionMlflowserve(ExecutableBuildMixin, Function[FunctionSpecModelserve]):
     """
     FunctionMlflowserve class.
     """
-
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-
-        self.spec: FunctionSpecModelserve
-        self.status: Status

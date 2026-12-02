@@ -4,7 +4,7 @@
 
 import pytest
 from digitalhub.factory.registry import registry
-from digitalhub.plugins import CoreServiceType, ModelSpec, build_spec
+from digitalhub.plugins import ModelSpec, build_spec
 from pydantic import ValidationError
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
@@ -48,7 +48,7 @@ def test_task_spec_preserves_replica_constraint() -> None:
 
     spec = builder.build_spec(function="function", replicas=0)
     assert spec.replicas == 0
-    assert spec.service_type == CoreServiceType.CLUSTER_IP
+    assert spec.service_type is None
 
     with pytest.raises(ValidationError):
         builder.build_spec(function="function", replicas=-1)
@@ -190,10 +190,10 @@ def test_new_runtime_specs_match_modelserve_contracts() -> None:
     tei_run = build_spec(RunSpecTeiserveRun, function="function", task="task", path="store://models/model/tei/1")
 
     assert isinstance(sglang_function.adapters[0], VLLMAdapter)
-    assert sglang_task.service_type == CoreServiceType.CLUSTER_IP
+    assert sglang_task.service_type is None
     assert sglang_run.model_name is None
     assert tei_function.path.endswith("/tei/1")
-    assert tei_task.service_type == CoreServiceType.CLUSTER_IP
+    assert tei_task.service_type is None
     assert tei_run.model_name is None
 
     assert build_spec(FunctionSpecTeiserve, path="huggingface://org/model").path == "huggingface://org/model"

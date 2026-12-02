@@ -13,7 +13,7 @@ from digitalhub_runtime_modelserve.entities._commons.models import KubeaiFile, S
 class ModelserveServeSpecMixin(ServeSpecMixin):
     """Specification fields shared by ModelServe tasks and runs."""
 
-    service_type: CoreServiceType | None = CoreServiceType.CLUSTER_IP
+    service_type: CoreServiceType | None = Field(default=None, json_schema_extra={"default": "ClusterIP"})
 
 
 class KubeaiServeSpecMixin(Spec):

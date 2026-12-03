@@ -39,14 +39,6 @@ class EntityKinds(Enum):
     TASK_TEISERVE_SERVE = "teiserve+serve"
     RUN_TEISERVE_SERVE = "teiserve+serve:run"
 
-    FUNCTION_KUBEAISERVETEXT = "kubeai-text"
-    TASK_KUBEAISERVETEXT_SERVE = "kubeai-text+serve"
-    RUN_KUBEAISERVETEXT_SERVE = "kubeai-text+serve:run"
-
-    FUNCTION_KUBEAISERVESPEECHTOTEXT = "kubeai-speech"
-    TASK_KUBEAISERVESPEECHTOTEXT_SERVE = "kubeai-speech+serve"
-    RUN_KUBEAISERVESPEECHTOTEXT_SERVE = "kubeai-speech+serve:run"
-
     FUNCTION_VLLMSERVESPEECH = "vllmserve-speech"
     TASK_VLLMSERVESPEECH_SERVE = "vllmserve-speech+serve"
     RUN_VLLMSERVESPEECH_SERVE = "vllmserve-speech+serve:run"

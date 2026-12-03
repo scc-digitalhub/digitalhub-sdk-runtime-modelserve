@@ -8,7 +8,6 @@ from digitalhub.plugins import ModelSpec, build_spec
 from pydantic import ValidationError
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
-from digitalhub_runtime_modelserve.entities._commons.models import KubeaiFile, Scaling
 from digitalhub_runtime_modelserve.entities.function.ollamaserve.spec import FunctionSpecOllamaserve
 from digitalhub_runtime_modelserve.entities.function.sglangserve.spec import FunctionSpecSglangserve
 from digitalhub_runtime_modelserve.entities.function.teiserve.spec import FunctionSpecTeiserve
@@ -92,48 +91,6 @@ def test_run_spec_merges_action_fields_and_preserves_run_fields() -> None:
 
     with pytest.raises(TypeError, match="use_cpu_image"):
         build_spec(RunSpecVllmserveRun, function="function", task="task", use_cpu_image=True)
-
-
-def test_kubeai_run_spec_preserves_constraint_and_nested_models() -> None:
-    builder = registry.get_entity_builder(EntityKinds.RUN_KUBEAISERVETEXT_SERVE.value)
-    spec = builder.build_spec(
-        function="function",
-        task="task",
-        processors=2,
-        files=[{"path": "model.bin"}],
-        scaling={"replicas": 3},
-        resources={"cpu": "1"},
-    )
-
-    assert isinstance(spec.files[0], KubeaiFile)
-    assert isinstance(spec.scaling, Scaling)
-    assert spec.resources.cpu == "1"
-
-    with pytest.raises(ValidationError):
-        builder.build_spec(function="function", task="task", processors=0)
-
-
-def test_kubeai_task_spec_validates_runtime_and_service_fields() -> None:
-    builder = registry.get_entity_builder(EntityKinds.TASK_KUBEAISERVETEXT_SERVE.value)
-    spec = builder.build_spec(
-        function="function",
-        args=["--model"],
-        image="model-image",
-        model_name="model",
-        processors=1,
-        files=[{"path": "model.bin"}],
-        scaling={"replicas": 3},
-        replicas=2,
-        resources={"cpu": "1"},
-    )
-
-    assert isinstance(spec.files[0], KubeaiFile)
-    assert isinstance(spec.scaling, Scaling)
-    assert spec.replicas == 2
-    assert spec.resources.cpu == "1"
-
-    with pytest.raises(ValidationError):
-        builder.build_spec(function="function", processors=0)
 
 
 def test_mlflow_model_spec_uses_aliased_and_nested_fields() -> None:

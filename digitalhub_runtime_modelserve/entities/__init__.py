@@ -23,12 +23,6 @@ from digitalhub.plugins import (
 )
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
-from digitalhub_runtime_modelserve.entities.function.kubeaiserve.spec import FunctionSpecKubeaiserve
-from digitalhub_runtime_modelserve.entities.function.kubeaiservespeechtotext.crud import (
-    new_function_kubeaiservespeechtotext,
-)
-from digitalhub_runtime_modelserve.entities.function.kubeaiservetext.crud import new_function_kubeaiservetext
-from digitalhub_runtime_modelserve.entities.function.kubeaiservetext.spec import FunctionSpecKubeaiserveText
 from digitalhub_runtime_modelserve.entities.function.mlflowserve.crud import new_function_mlflowserve
 from digitalhub_runtime_modelserve.entities.function.mlflowserve.entity import FunctionMlflowserve
 from digitalhub_runtime_modelserve.entities.function.modelserve.spec import FunctionSpecModelserve
@@ -50,8 +44,6 @@ from digitalhub_runtime_modelserve.entities.model.mlflow.spec import ModelSpecMl
 from digitalhub_runtime_modelserve.entities.model.ollama.crud import register_ollama
 from digitalhub_runtime_modelserve.entities.model.sklearn.crud import log_sklearn, register_sklearn
 from digitalhub_runtime_modelserve.entities.model.sklearn.spec import ModelSpecSklearn
-from digitalhub_runtime_modelserve.entities.run.kubeaiserve_run.spec import RunSpecKubeaiserveRun
-from digitalhub_runtime_modelserve.entities.run.kubeaiservetext_run.spec import RunSpecKubeaiserveTextRun
 from digitalhub_runtime_modelserve.entities.run.mlflowserve_build_run.spec import RunSpecMlflowserveBuildRun
 from digitalhub_runtime_modelserve.entities.run.mlflowserve_build_run.status import RunStatusMlflowserveBuildRun
 from digitalhub_runtime_modelserve.entities.run.mlflowserve_serve_run.spec import RunSpecMlflowserveServeRun
@@ -63,73 +55,12 @@ from digitalhub_runtime_modelserve.entities.run.sklearnserve_run.spec import Run
 from digitalhub_runtime_modelserve.entities.run.teiserve_run.spec import RunSpecTeiserveRun
 from digitalhub_runtime_modelserve.entities.run.vllmserve_run.spec import RunSpecVllmserveRun
 from digitalhub_runtime_modelserve.entities.run.vllmserve_run.status import RunStatusVllmserveRun
-from digitalhub_runtime_modelserve.entities.task.kubeaiserve_serve.spec import TaskSpecKubeaiserveServe
 from digitalhub_runtime_modelserve.entities.task.mlflowserve_build.spec import TaskSpecMlflowserveBuild
 from digitalhub_runtime_modelserve.entities.task.modelserve_serve.spec import TaskSpecModelserveServe
 
 # Imported on first use: the entities register even when the runtime cannot be
 # imported, and the import error is reported when a run executes locally.
 RUNTIME_MODELSERVE_BUILDER = "digitalhub_runtime_modelserve.runtimes.builder:RuntimeModelserveBuilder"
-
-kubeai_speech = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_KUBEAISERVESPEECHTOTEXT,
-        Function,
-        FunctionSpecKubeaiserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_kubeaiservespeechtotext),),
-    ),
-    actions={
-        ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_KUBEAISERVESPEECHTOTEXT_SERVE,
-                Task,
-                TaskSpecKubeaiserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
-                EntityKinds.RUN_KUBEAISERVESPEECHTOTEXT_SERVE,
-                ServeRun,
-                RunSpecKubeaiserveRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
-            ),
-        ),
-    },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
-)
-
-kubeai_text = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_KUBEAISERVETEXT,
-        Function,
-        FunctionSpecKubeaiserveText,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_kubeaiservetext),),
-    ),
-    actions={
-        ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_KUBEAISERVETEXT_SERVE,
-                Task,
-                TaskSpecKubeaiserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
-                EntityKinds.RUN_KUBEAISERVETEXT_SERVE,
-                ServeRun,
-                RunSpecKubeaiserveTextRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
-            ),
-        ),
-    },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
-)
 
 mlflowserve = ExecFamily(
     executable=BuilderDef(
@@ -424,8 +355,6 @@ _models = (
 
 entity_plugins = (
     *(definition.plugin() for definition in _models),
-    *kubeai_speech.plugins(),
-    *kubeai_text.plugins(),
     *mlflowserve.plugins(),
     *ollamaserve.plugins(),
     *sglangserve.plugins(),

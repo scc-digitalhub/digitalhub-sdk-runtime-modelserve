@@ -1,29 +1,4 @@
 {
   "version": 0,
-  "files": {
-    "digitalhub_runtime_modelserve/entities/_commons/models.py": [
-      {
-        "rule": "invalid-assignment",
-        "startColumn": 45,
-        "endColumn": 83,
-        "lineCount": 1
-      }
-    ],
-    "digitalhub_runtime_modelserve/entities/run/kubeaiserve_run/spec.py": [
-      {
-        "rule": "incompatible-attribute-override",
-        "startColumn": 6,
-        "endColumn": 92,
-        "lineCount": 1
-      }
-    ],
-    "digitalhub_runtime_modelserve/entities/task/kubeaiserve_serve/spec.py": [
-      {
-        "rule": "incompatible-attribute-override",
-        "startColumn": 6,
-        "endColumn": 77,
-        "lineCount": 1
-      }
-    ]
-  }
+  "files": {}
 }

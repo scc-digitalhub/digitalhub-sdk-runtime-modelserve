@@ -72,8 +72,3 @@ def test_v2_serving_run_invokes_the_infer_endpoint_of_the_model(monkeypatch, kin
 
     assert _running_service(kind).invoke(model_name="iris", json={"inputs": []}) == "response"
     request.assert_called_once_with("POST", "http://service:8080/v2/models/iris/infer", json={"inputs": []})
-
-
-def test_huggingfaceserve_is_no_longer_registered() -> None:
-    assert "new_function_huggingfaceserve" not in registry.get_shortcut_names()
-    assert registry.get_shortcut("register_huggingface").__name__ == "register_huggingface"

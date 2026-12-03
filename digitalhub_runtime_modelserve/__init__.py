@@ -3,10 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from digitalhub_runtime_modelserve.entities import entity_plugins
-from digitalhub_runtime_modelserve.entities.function.kubeaiservespeechtotext.crud import (
-    new_function_kubeaiservespeechtotext,
-)
-from digitalhub_runtime_modelserve.entities.function.kubeaiservetext.crud import new_function_kubeaiservetext
 from digitalhub_runtime_modelserve.entities.function.mlflowserve.crud import new_function_mlflowserve
 from digitalhub_runtime_modelserve.entities.function.ollamaserve.crud import new_function_ollamaserve
 from digitalhub_runtime_modelserve.entities.function.sglangserve.crud import new_function_sglangserve

@@ -4,12 +4,13 @@
 
 from __future__ import annotations
 
-from digitalhub_runtime_modelserve.entities.run.modelserve_run.status import RunStatusModelserveRun
+from digitalhub.plugins import RunStatus
 
 
-class RunStatusVllmserveRun(RunStatusModelserveRun):
+class RunStatusVllmserveRun(RunStatus):
     """
     RunStatusVllmserveRun status.
     """
 
+    service: dict | None = None
     openai: dict | None = None

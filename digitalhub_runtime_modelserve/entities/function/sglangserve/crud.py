@@ -17,7 +17,7 @@ if typing.TYPE_CHECKING:
 def new_function_sglangserve(
     project: str,
     name: str,
-    path: str | None = None,
+    path: str,
     image: str | None = None,
     adapters: list[dict] | None = None,
     uuid: str | None = None,

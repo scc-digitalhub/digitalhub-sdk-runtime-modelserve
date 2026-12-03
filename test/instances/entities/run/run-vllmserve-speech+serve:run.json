@@ -21,7 +21,6 @@
       "gpu": "1"
     },
     "profile": "1xa100",
-    "path": "s3://my-bucket/my-vllm-speech-model",
     "url": "store://demo-etl/model/huggingface/vllm-speech-model",
     "model_name": "vllm-speech-model",
     "image": "vllm/vllm-openai:latest",

@@ -17,7 +17,7 @@ if typing.TYPE_CHECKING:
 def new_function_ollamaserve(
     project: str,
     name: str,
-    path: str | None = None,
+    path: str,
     image: str | None = None,
     uuid: str | None = None,
     version: str | None = None,
@@ -35,7 +35,7 @@ def new_function_ollamaserve(
     ```python
     import digitalhub as dh
 
-    model = dh.register_ollama(project="my-project", source="ollama://llama3:latest")
+    model = dh.register_ollama(project="my-project", source="ollama://llama3:latest", name="llama3")
     function = dh.new_function_ollamaserve(
         project="my-project",
         name="llama-service",

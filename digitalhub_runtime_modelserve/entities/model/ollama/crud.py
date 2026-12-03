@@ -13,8 +13,6 @@ from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
 if typing.TYPE_CHECKING:
     from digitalhub.plugins import Model
 
-OLLAMA_SCHEME = "ollama://"
-
 
 def register_ollama(
     project: str,
@@ -26,10 +24,6 @@ def register_ollama(
     labels: list[str] | None = None,
     embedded: bool = False,
     extensions: list[dict] | None = None,
-    framework: str | None = None,
-    algorithm: str | None = None,
-    parameters: dict | None = None,
-    **kwargs,
 ) -> Model:
     """
     Register an Ollama model entity for a model in the Ollama library.
@@ -41,8 +35,7 @@ def register_ollama(
     source : str
         Ollama URI of the model, such as ``ollama://llama3:latest``.
     name : str, optional
-        Entity name. If omitted, it is the model name in ``source``
-        (``llama3`` for ``ollama://library/llama3:latest``).
+        Entity name.
     uuid : str, optional
         Entity identifier.
     version : str, optional
@@ -55,14 +48,6 @@ def register_ollama(
         Whether to embed the entity specification in the project specification.
     extensions : list[dict], optional
         Entity extensions.
-    framework : str, optional
-        Model framework.
-    algorithm : str, optional
-        Model algorithm.
-    parameters : dict, optional
-        Model parameters.
-    **kwargs : dict
-        Additional model specification parameters.
 
     Returns
     -------
@@ -74,14 +59,9 @@ def register_ollama(
     ```python
     import digitalhub as dh
 
-    model = dh.register_ollama(project="my-project", source="ollama://llama3:latest")
+    model = dh.register_ollama(project="my-project", source="ollama://llama3:latest", name="llama3")
     ```
     """
-    if not source.startswith(OLLAMA_SCHEME):
-        raise ValueError("register_ollama requires an Ollama source URI (scheme 'ollama').")
-    if name is None:
-        name = _name_from_source(source)
-
     return register_base_model(
         project=project,
         source=source,
@@ -93,14 +73,4 @@ def register_ollama(
         labels=labels,
         embedded=embedded,
         extensions=extensions,
-        framework=framework,
-        algorithm=algorithm,
-        parameters=parameters,
-        **kwargs,
     )
-
-
-def _name_from_source(source: str) -> str:
-    """Return the model name of an Ollama URI, without namespace and tag."""
-    reference = source.removeprefix(OLLAMA_SCHEME)
-    return reference.rsplit("/", 1)[-1].split(":", 1)[0]

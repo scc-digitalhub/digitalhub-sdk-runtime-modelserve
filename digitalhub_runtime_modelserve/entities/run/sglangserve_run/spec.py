@@ -14,6 +14,7 @@ from digitalhub_runtime_modelserve.entities.function.vllmserve.models import VLL
 class RunSpecSglangserveRun(RunSpecFunction, ModelserveServeSpecMixin):
     """RunSpecSglangserveRun specifications."""
 
+    image: str | None = None
     path: str | None = None
     model_name: str | None = Field(default=None, json_schema_extra={"default": ""})
     adapters: list[VLLMAdapter] | None = None

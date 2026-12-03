@@ -17,10 +17,10 @@ if typing.TYPE_CHECKING:
 def new_function_vllmservetext(
     project: str,
     name: str,
+    url: str,
     model_name: str | None = None,
     image: str | None = None,
     adapters: list[dict] | None = None,
-    url: str | None = None,
     uuid: str | None = None,
     version: str | None = None,
     description: str | None = None,
@@ -37,10 +37,11 @@ def new_function_vllmservetext(
     ```python
     import digitalhub as dh
 
+    model = dh.register_huggingface(project="my-project", source="hf://meta-llama/Meta-Llama-3-8B-Instruct")
     function = dh.new_function_vllmservetext(
         project="my-project",
         name="text-generation-service",
-        url="hf://meta-llama/Meta-Llama-3-8B-Instruct",
+        url=model.key,
     )
     ```
     """

@@ -17,7 +17,7 @@ if typing.TYPE_CHECKING:
 def new_function_teiserve(
     project: str,
     name: str,
-    path: str | None = None,
+    path: str,
     image: str | None = None,
     uuid: str | None = None,
     version: str | None = None,

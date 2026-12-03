@@ -15,15 +15,7 @@
   "name": "model3",
   "project": "demo-etl",
   "spec": {
-    "path": "huggingface://meta-llama/meta-llama-3-8b-instruct",
-    "framework": "hugging-face",
-    "algorithm": "neural-network",
-    "parameters": {
-      "epoch": 250
-    },
-    "base_model": "base-model",
-    "model_id": "cmpl-625a9240f25e463487a9b6c53cbed080",
-    "model_revision": "1.0"
+    "path": "huggingface://meta-llama/meta-llama-3-8b-instruct"
   },
   "status": {
     "files": [],

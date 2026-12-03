@@ -15,8 +15,6 @@
     "spec": {
       "function": "mlflowserve://demo-etl/func1:b3ce6d88-87bf-4c5b-a1cb-1beef4bfe78b",
       "profile": "1xa100",
-      "replicas": 1,
-      "service_type": "NodePort",
       "resources": {
         "cpu": "1",
         "mem": "1Gi"

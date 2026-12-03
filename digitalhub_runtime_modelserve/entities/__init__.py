@@ -11,9 +11,9 @@ from digitalhub.plugins import (
     ExecutableActions,
     Function,
     FunctionBuilder,
+    MaterialSpec,
     Model,
     ModelBuilder,
-    ModelSpec,
     ModelStatus,
     RunBuilder,
     ServeRun,
@@ -38,10 +38,11 @@ from digitalhub_runtime_modelserve.entities.function.vllmservepooling.crud impor
 from digitalhub_runtime_modelserve.entities.function.vllmservespeech.crud import new_function_vllmservespeech
 from digitalhub_runtime_modelserve.entities.function.vllmservetext.crud import new_function_vllmservetext
 from digitalhub_runtime_modelserve.entities.model.huggingface.crud import register_huggingface
-from digitalhub_runtime_modelserve.entities.model.huggingface.spec import ModelSpecHuggingface
+from digitalhub_runtime_modelserve.entities.model.huggingface.status import ModelStatusHuggingface
 from digitalhub_runtime_modelserve.entities.model.mlflow.crud import log_mlflow, register_mlflow
 from digitalhub_runtime_modelserve.entities.model.mlflow.spec import ModelSpecMlflow
 from digitalhub_runtime_modelserve.entities.model.ollama.crud import register_ollama
+from digitalhub_runtime_modelserve.entities.model.ollama.status import ModelStatusOllama
 from digitalhub_runtime_modelserve.entities.model.sklearn.crud import log_sklearn, register_sklearn
 from digitalhub_runtime_modelserve.entities.model.sklearn.spec import ModelSpecSklearn
 from digitalhub_runtime_modelserve.entities.run.mlflowserve_build_run.spec import RunSpecMlflowserveBuildRun
@@ -316,8 +317,8 @@ _models = (
     BuilderDef(
         EntityKinds.MODEL_HUGGINGFACE,
         Model,
-        ModelSpecHuggingface,
-        ModelStatus,
+        MaterialSpec,
+        ModelStatusHuggingface,
         base=ModelBuilder,
         shortcuts=(CrudPlugin(register_huggingface),),
     ),
@@ -335,8 +336,8 @@ _models = (
     BuilderDef(
         EntityKinds.MODEL_OLLAMA,
         Model,
-        ModelSpec,
-        ModelStatus,
+        MaterialSpec,
+        ModelStatusOllama,
         base=ModelBuilder,
         shortcuts=(CrudPlugin(register_ollama),),
     ),

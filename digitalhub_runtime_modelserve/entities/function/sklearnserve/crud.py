@@ -17,7 +17,7 @@ if typing.TYPE_CHECKING:
 def new_function_sklearnserve(
     project: str,
     name: str,
-    path: str | None = None,
+    path: str,
     model_name: str | None = None,
     image: str | None = None,
     uuid: str | None = None,

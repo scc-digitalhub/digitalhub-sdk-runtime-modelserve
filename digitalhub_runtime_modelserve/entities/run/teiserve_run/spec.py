@@ -13,5 +13,6 @@ from digitalhub_runtime_modelserve.entities._mixin.execution.spec import Modelse
 class RunSpecTeiserveRun(RunSpecFunction, ModelserveServeSpecMixin):
     """RunSpecTeiserveRun specifications."""
 
+    image: str | None = None
     path: str | None = None
     model_name: str | None = Field(default=None, json_schema_extra={"default": ""})

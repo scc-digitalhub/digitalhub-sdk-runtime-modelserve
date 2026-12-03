@@ -13,3 +13,4 @@ class RunStatusMlflowserveBuildRun(RunStatusModelserveRun):
     """
 
     outputs: dict | None = None
+    build: dict | None = None

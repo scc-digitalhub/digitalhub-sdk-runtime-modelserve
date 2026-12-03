@@ -13,3 +13,5 @@ class RunSpecSklearnserveRun(RunSpecFunction, ModelserveServeSpecMixin):
     """RunSpecSklearnserveRun specifications."""
 
     path: str | None = None
+    model_name: str | None = None
+    image: str | None = None

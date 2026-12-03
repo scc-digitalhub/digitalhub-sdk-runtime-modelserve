@@ -11,3 +11,5 @@ class RunSpecMlflowserveBuildRun(RunSpecFunction, BuildSpecMixin):
     """RunSpecMlflowserveBuildRun specifications."""
 
     path: str | None = None
+    model_name: str | None = None
+    image: str | None = None

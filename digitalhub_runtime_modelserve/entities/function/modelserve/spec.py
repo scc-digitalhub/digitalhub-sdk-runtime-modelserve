@@ -12,6 +12,6 @@ class FunctionSpecModelserve(Spec):
     FunctionSpecModelserve specifications.
     """
 
-    path: str | None = None
+    path: str
     model_name: str | None = None
     image: str | None = None

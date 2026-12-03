@@ -17,10 +17,10 @@ if typing.TYPE_CHECKING:
 def new_function_vllmservepooling(
     project: str,
     name: str,
+    url: str,
     model_name: str | None = None,
     image: str | None = None,
     adapters: list[dict] | None = None,
-    url: str | None = None,
     uuid: str | None = None,
     version: str | None = None,
     description: str | None = None,
@@ -37,10 +37,11 @@ def new_function_vllmservepooling(
     ```python
     import digitalhub as dh
 
+    model = dh.register_huggingface(project="my-project", source="hf://BAAI/bge-base-en-v1.5")
     function = dh.new_function_vllmservepooling(
         project="my-project",
         name="embedding-service",
-        url="hf://BAAI/bge-base-en-v1.5",
+        url=model.key,
     )
     ```
     """

@@ -13,3 +13,5 @@ class RunStatusModelserveRun(RunStatus):
     """
 
     service: dict | None = None
+    inference_v2: dict | None = None
+    openai: dict | None = None

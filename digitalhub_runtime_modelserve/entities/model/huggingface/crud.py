@@ -8,7 +8,6 @@ import typing
 
 from digitalhub.plugins import register_base_model
 from digitalhub.utils.types import SourcesOrListOfSources
-from digitalhub.utils.uri_utils import has_hf_scheme
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
 
@@ -26,13 +25,6 @@ def register_huggingface(
     labels: list[str] | None = None,
     embedded: bool = False,
     extensions: list[dict] | None = None,
-    framework: str | None = None,
-    algorithm: str | None = None,
-    parameters: dict | None = None,
-    base_model: str | None = None,
-    model_id: str | None = None,
-    model_revision: str | None = None,
-    **kwargs,
 ) -> Model:
     """
     Register a Hugging Face model entity for an existing source.
@@ -57,20 +49,6 @@ def register_huggingface(
         Whether to embed the entity specification in the project specification.
     extensions : list[dict], optional
         Entity extensions.
-    framework : str, optional
-        Model framework.
-    algorithm : str, optional
-        Model algorithm.
-    parameters : dict, optional
-        Model parameters.
-    base_model : str, optional
-        Base model identifier.
-    model_id : str, optional
-        Hugging Face model identifier.
-    model_revision : str, optional
-        Hugging Face model revision.
-    **kwargs : dict
-        Additional model specification parameters.
 
     Returns
     -------
@@ -88,16 +66,9 @@ def register_huggingface(
         project="my-project",
         name="registered-text-classifier",
         source="hf://my-org/text-classifier",
-        base_model="distilbert-base-uncased",
-        model_id="my-org/text-classifier",
-        model_revision="main",
     )
     ```
     """
-    source_uri = source[0] if isinstance(source, list) and len(source) == 1 else source
-    if isinstance(source_uri, str) and not has_hf_scheme(source_uri):
-        raise ValueError("register_huggingface requires a Hugging Face source URI (scheme 'hf' or 'huggingface').")
-
     return register_base_model(
         project=project,
         source=source,
@@ -109,11 +80,4 @@ def register_huggingface(
         labels=labels,
         embedded=embedded,
         extensions=extensions,
-        framework=framework,
-        algorithm=algorithm,
-        parameters=parameters,
-        base_model=base_model,
-        model_id=model_id,
-        model_revision=model_revision,
-        **kwargs,
     )

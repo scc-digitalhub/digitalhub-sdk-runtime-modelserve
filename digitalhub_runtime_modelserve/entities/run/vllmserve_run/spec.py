@@ -19,3 +19,5 @@ class RunSpecVllmserveRun(RunSpecFunction, ModelserveServeSpecMixin):
     adapters: list[VLLMAdapter] | None = None
     args: list[str] | None = None
     enable_telemetry: bool | None = None
+    image: str | None = None
+    use_cpu_image: bool | None = None

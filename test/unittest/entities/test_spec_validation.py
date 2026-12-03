@@ -4,7 +4,7 @@
 
 import pytest
 from digitalhub.factory.registry import registry
-from digitalhub.plugins import ModelSpec, build_spec
+from digitalhub.plugins import MaterialSpec, build_spec
 from pydantic import ValidationError
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
@@ -81,6 +81,7 @@ def test_run_spec_merges_action_fields_and_preserves_run_fields() -> None:
         args=["--port", "8000"],
         replicas=2,
         service_type="ClusterIP",
+        use_cpu_image=True,
     )
 
     assert spec.url == "store://models/model/huggingface/model"
@@ -88,9 +89,10 @@ def test_run_spec_merges_action_fields_and_preserves_run_fields() -> None:
     assert spec.enable_telemetry is None
     assert spec.replicas == 2
     assert spec.service_type == "ClusterIP"
+    assert spec.use_cpu_image is True
 
-    with pytest.raises(TypeError, match="use_cpu_image"):
-        build_spec(RunSpecVllmserveRun, function="function", task="task", use_cpu_image=True)
+    with pytest.raises(TypeError, match="service_ports"):
+        build_spec(RunSpecVllmserveRun, function="function", task="task", service_ports=[])
 
 
 def test_mlflow_model_spec_uses_aliased_and_nested_fields() -> None:
@@ -116,7 +118,7 @@ def test_new_runtime_specs_match_modelserve_contracts() -> None:
         FunctionSpecOllamaserve,
         path="store://models/model/ollama/1",
     )
-    ollama_model = build_spec(ModelSpec, path="ollama://llama3:latest")
+    ollama_model = build_spec(MaterialSpec, path="ollama://llama3:latest")
     ollama_task = build_spec(TaskSpecModelserveServe, function="function", replicas=0)
     ollama_run = build_spec(
         RunSpecOllamaserveRun,
@@ -154,3 +156,37 @@ def test_new_runtime_specs_match_modelserve_contracts() -> None:
     assert tei_run.model_name is None
 
     assert build_spec(FunctionSpecTeiserve, path="huggingface://org/model").path == "huggingface://org/model"
+
+
+@pytest.mark.parametrize("kind", [EntityKinds.MODEL_HUGGINGFACE, EntityKinds.MODEL_OLLAMA])
+def test_registered_model_specs_have_only_a_path(kind) -> None:
+    builder = registry.get_entity_builder(kind.value)
+
+    assert builder.build_spec(path="hf://org/model").path == "hf://org/model"
+
+    with pytest.raises(TypeError, match="framework"):
+        builder.build_spec(path="hf://org/model", framework="transformers")
+
+
+def test_mlserver_function_spec_requires_a_path() -> None:
+    builder = registry.get_entity_builder(EntityKinds.FUNCTION_MLFLOWSERVE.value)
+
+    with pytest.raises(ValidationError, match="path"):
+        builder.build_spec(model_name="model")
+
+
+@pytest.mark.parametrize(
+    ("kind", "field"),
+    [
+        (EntityKinds.MODEL_HUGGINGFACE, "huggingface"),
+        (EntityKinds.MODEL_OLLAMA, "ollama"),
+        (EntityKinds.RUN_SKLEARNSERVE_SERVE, "inference_v2"),
+        (EntityKinds.RUN_VLLMSERVETEXT_SERVE, "openai"),
+        (EntityKinds.RUN_MLFLOWSERVE_BUILD, "build"),
+    ],
+)
+def test_status_declares_the_fields_core_writes(kind, field) -> None:
+    status_cls = registry.get_entity_builder(kind.value).ENTITY_STATUS_CLASS
+
+    assert status_cls.from_dict({field: {"name": "value"}}).to_dict()[field] == {"name": "value"}
+    assert field in status_cls.model_fields

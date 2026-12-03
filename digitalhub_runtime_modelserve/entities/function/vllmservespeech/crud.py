@@ -17,10 +17,10 @@ if typing.TYPE_CHECKING:
 def new_function_vllmservespeech(
     project: str,
     name: str,
+    url: str,
     model_name: str | None = None,
     image: str | None = None,
     adapters: list[dict] | None = None,
-    url: str | None = None,
     uuid: str | None = None,
     version: str | None = None,
     description: str | None = None,
@@ -37,10 +37,11 @@ def new_function_vllmservespeech(
     ```python
     import digitalhub as dh
 
+    model = dh.register_huggingface(project="my-project", source="hf://openai/whisper-large-v3")
     function = dh.new_function_vllmservespeech(
         project="my-project",
         name="speech-service",
-        url="hf://openai/whisper-large-v3",
+        url=model.key,
     )
     ```
     """

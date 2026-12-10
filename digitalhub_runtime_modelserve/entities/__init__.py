@@ -59,10 +59,6 @@ from digitalhub_runtime_modelserve.entities.run.vllmserve_run.status import RunS
 from digitalhub_runtime_modelserve.entities.task.mlflowserve_build.spec import TaskSpecMlflowserveBuild
 from digitalhub_runtime_modelserve.entities.task.modelserve_serve.spec import TaskSpecModelserveServe
 
-# Imported on first use: the entities register even when the runtime cannot be
-# imported, and the import error is reported when a run executes locally.
-RUNTIME_MODELSERVE_BUILDER = "digitalhub_runtime_modelserve.runtimes.builder:RuntimeModelserveBuilder"
-
 mlflowserve = ExecFamily(
     executable=BuilderDef(
         EntityKinds.FUNCTION_MLFLOWSERVE,
@@ -106,7 +102,6 @@ mlflowserve = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 ollamaserve = ExecFamily(
@@ -136,7 +131,6 @@ ollamaserve = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 sglangserve = ExecFamily(
@@ -166,7 +160,6 @@ sglangserve = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 sklearnserve = ExecFamily(
@@ -196,7 +189,6 @@ sklearnserve = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 teiserve = ExecFamily(
@@ -220,7 +212,6 @@ teiserve = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 vllmserve_pooling = ExecFamily(
@@ -250,7 +241,6 @@ vllmserve_pooling = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 vllmserve_speech = ExecFamily(
@@ -280,7 +270,6 @@ vllmserve_speech = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 vllmserve_text = ExecFamily(
@@ -310,7 +299,6 @@ vllmserve_text = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_MODELSERVE_BUILDER,
 )
 
 _models = (

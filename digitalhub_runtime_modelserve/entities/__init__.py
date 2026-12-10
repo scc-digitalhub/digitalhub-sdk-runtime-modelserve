@@ -4,39 +4,25 @@
 
 from digitalhub.plugins import (
     Action,
-    BuilderDef,
     BuildRun,
     CrudPlugin,
     ExecFamily,
     ExecutableActions,
-    Function,
-    FunctionBuilder,
+    FunctionDef,
     MaterialSpec,
-    Model,
-    ModelBuilder,
-    ModelStatus,
-    RunBuilder,
+    ModelDef,
+    RunDef,
     ServeRun,
-    Status,
-    Task,
-    TaskBuilder,
+    TaskDef,
 )
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
-from digitalhub_runtime_modelserve.entities.function.mlflowserve.crud import new_function_mlflowserve
 from digitalhub_runtime_modelserve.entities.function.mlflowserve.entity import FunctionMlflowserve
 from digitalhub_runtime_modelserve.entities.function.modelserve.spec import FunctionSpecModelserve
-from digitalhub_runtime_modelserve.entities.function.ollamaserve.crud import new_function_ollamaserve
 from digitalhub_runtime_modelserve.entities.function.ollamaserve.spec import FunctionSpecOllamaserve
-from digitalhub_runtime_modelserve.entities.function.sglangserve.crud import new_function_sglangserve
 from digitalhub_runtime_modelserve.entities.function.sglangserve.spec import FunctionSpecSglangserve
-from digitalhub_runtime_modelserve.entities.function.sklearnserve.crud import new_function_sklearnserve
-from digitalhub_runtime_modelserve.entities.function.teiserve.crud import new_function_teiserve
 from digitalhub_runtime_modelserve.entities.function.teiserve.spec import FunctionSpecTeiserve
 from digitalhub_runtime_modelserve.entities.function.vllmserve.spec import FunctionSpecVllmserve
-from digitalhub_runtime_modelserve.entities.function.vllmservepooling.crud import new_function_vllmservepooling
-from digitalhub_runtime_modelserve.entities.function.vllmservespeech.crud import new_function_vllmservespeech
-from digitalhub_runtime_modelserve.entities.function.vllmservetext.crud import new_function_vllmservetext
 from digitalhub_runtime_modelserve.entities.model.huggingface.crud import register_huggingface
 from digitalhub_runtime_modelserve.entities.model.huggingface.status import ModelStatusHuggingface
 from digitalhub_runtime_modelserve.entities.model.mlflow.crud import log_mlflow, register_mlflow
@@ -60,285 +46,137 @@ from digitalhub_runtime_modelserve.entities.task.mlflowserve_build.spec import T
 from digitalhub_runtime_modelserve.entities.task.modelserve_serve.spec import TaskSpecModelserveServe
 
 mlflowserve = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_MLFLOWSERVE,
-        FunctionMlflowserve,
-        FunctionSpecModelserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_mlflowserve),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_MLFLOWSERVE, FunctionSpecModelserve, entity=FunctionMlflowserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_MLFLOWSERVE_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_MLFLOWSERVE_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
                 EntityKinds.RUN_MLFLOWSERVE_SERVE,
-                RunModelserveV2Run,
                 RunSpecMlflowserveServeRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
+                entity=RunModelserveV2Run,
+                status=RunStatusModelserveRun,
             ),
         ),
         ExecutableActions.BUILD: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_MLFLOWSERVE_BUILD,
-                Task,
-                TaskSpecMlflowserveBuild,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_MLFLOWSERVE_BUILD, TaskSpecMlflowserveBuild),
+            run=RunDef(
                 EntityKinds.RUN_MLFLOWSERVE_BUILD,
-                BuildRun,
                 RunSpecMlflowserveBuildRun,
-                RunStatusMlflowserveBuildRun,
-                base=RunBuilder,
+                entity=BuildRun,
+                status=RunStatusMlflowserveBuildRun,
             ),
         ),
     },
 )
 
 ollamaserve = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_OLLAMASERVE,
-        Function,
-        FunctionSpecOllamaserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_ollamaserve),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_OLLAMASERVE, FunctionSpecOllamaserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_OLLAMASERVE_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
-                EntityKinds.RUN_OLLAMASERVE_SERVE,
-                ServeRun,
-                RunSpecOllamaserveRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
+            task=TaskDef(EntityKinds.TASK_OLLAMASERVE_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
+                EntityKinds.RUN_OLLAMASERVE_SERVE, RunSpecOllamaserveRun, entity=ServeRun, status=RunStatusModelserveRun
             ),
         ),
     },
 )
 
 sglangserve = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_SGLANGSERVE,
-        Function,
-        FunctionSpecSglangserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_sglangserve),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_SGLANGSERVE, FunctionSpecSglangserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_SGLANGSERVE_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
-                EntityKinds.RUN_SGLANGSERVE_SERVE,
-                ServeRun,
-                RunSpecSglangserveRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
+            task=TaskDef(EntityKinds.TASK_SGLANGSERVE_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
+                EntityKinds.RUN_SGLANGSERVE_SERVE, RunSpecSglangserveRun, entity=ServeRun, status=RunStatusModelserveRun
             ),
         ),
     },
 )
 
 sklearnserve = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_SKLEARNSERVE,
-        Function,
-        FunctionSpecModelserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_sklearnserve),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_SKLEARNSERVE, FunctionSpecModelserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_SKLEARNSERVE_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_SKLEARNSERVE_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
                 EntityKinds.RUN_SKLEARNSERVE_SERVE,
-                RunModelserveV2Run,
                 RunSpecSklearnserveRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
+                entity=RunModelserveV2Run,
+                status=RunStatusModelserveRun,
             ),
         ),
     },
 )
 
 teiserve = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_TEISERVE,
-        Function,
-        FunctionSpecTeiserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_teiserve),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_TEISERVE, FunctionSpecTeiserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(EntityKinds.TASK_TEISERVE_SERVE, Task, TaskSpecModelserveServe, Status, base=TaskBuilder),
-            run=BuilderDef(
-                EntityKinds.RUN_TEISERVE_SERVE,
-                ServeRun,
-                RunSpecTeiserveRun,
-                RunStatusModelserveRun,
-                base=RunBuilder,
+            task=TaskDef(EntityKinds.TASK_TEISERVE_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
+                EntityKinds.RUN_TEISERVE_SERVE, RunSpecTeiserveRun, entity=ServeRun, status=RunStatusModelserveRun
             ),
         ),
     },
 )
 
 vllmserve_pooling = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_VLLMSERVEPOOLING,
-        Function,
-        FunctionSpecVllmserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_vllmservepooling),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_VLLMSERVEPOOLING, FunctionSpecVllmserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_VLLMSERVEPOOLING_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_VLLMSERVEPOOLING_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
                 EntityKinds.RUN_VLLMSERVEPOOLING_SERVE,
-                ServeRun,
                 RunSpecVllmserveRun,
-                RunStatusVllmserveRun,
-                base=RunBuilder,
+                entity=ServeRun,
+                status=RunStatusVllmserveRun,
             ),
         ),
     },
 )
 
 vllmserve_speech = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_VLLMSERVESPEECH,
-        Function,
-        FunctionSpecVllmserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_vllmservespeech),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_VLLMSERVESPEECH, FunctionSpecVllmserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_VLLMSERVESPEECH_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_VLLMSERVESPEECH_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
                 EntityKinds.RUN_VLLMSERVESPEECH_SERVE,
-                ServeRun,
                 RunSpecVllmserveRun,
-                RunStatusVllmserveRun,
-                base=RunBuilder,
+                entity=ServeRun,
+                status=RunStatusVllmserveRun,
             ),
         ),
     },
 )
 
 vllmserve_text = ExecFamily(
-    executable=BuilderDef(
-        EntityKinds.FUNCTION_VLLMSERVETEXT,
-        Function,
-        FunctionSpecVllmserve,
-        Status,
-        base=FunctionBuilder,
-        shortcuts=(CrudPlugin(new_function_vllmservetext),),
-    ),
+    executable=FunctionDef(EntityKinds.FUNCTION_VLLMSERVETEXT, FunctionSpecVllmserve),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_VLLMSERVETEXT_SERVE,
-                Task,
-                TaskSpecModelserveServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
-                EntityKinds.RUN_VLLMSERVETEXT_SERVE,
-                ServeRun,
-                RunSpecVllmserveRun,
-                RunStatusVllmserveRun,
-                base=RunBuilder,
+            task=TaskDef(EntityKinds.TASK_VLLMSERVETEXT_SERVE, TaskSpecModelserveServe),
+            run=RunDef(
+                EntityKinds.RUN_VLLMSERVETEXT_SERVE, RunSpecVllmserveRun, entity=ServeRun, status=RunStatusVllmserveRun
             ),
         ),
     },
 )
 
 _models = (
-    BuilderDef(
+    ModelDef(
         EntityKinds.MODEL_HUGGINGFACE,
-        Model,
         MaterialSpec,
-        ModelStatusHuggingface,
-        base=ModelBuilder,
+        status=ModelStatusHuggingface,
         shortcuts=(CrudPlugin(register_huggingface),),
     ),
-    BuilderDef(
-        EntityKinds.MODEL_MLFLOW,
-        Model,
-        ModelSpecMlflow,
-        ModelStatus,
-        base=ModelBuilder,
-        shortcuts=(
-            CrudPlugin(log_mlflow),
-            CrudPlugin(register_mlflow),
-        ),
+    ModelDef(
+        EntityKinds.MODEL_MLFLOW, ModelSpecMlflow, shortcuts=(CrudPlugin(log_mlflow), CrudPlugin(register_mlflow))
     ),
-    BuilderDef(
-        EntityKinds.MODEL_OLLAMA,
-        Model,
-        MaterialSpec,
-        ModelStatusOllama,
-        base=ModelBuilder,
-        shortcuts=(CrudPlugin(register_ollama),),
+    ModelDef(
+        EntityKinds.MODEL_OLLAMA, MaterialSpec, status=ModelStatusOllama, shortcuts=(CrudPlugin(register_ollama),)
     ),
-    BuilderDef(
-        EntityKinds.MODEL_SKLEARN,
-        Model,
-        ModelSpecSklearn,
-        ModelStatus,
-        base=ModelBuilder,
-        shortcuts=(
-            CrudPlugin(log_sklearn),
-            CrudPlugin(register_sklearn),
-        ),
+    ModelDef(
+        EntityKinds.MODEL_SKLEARN, ModelSpecSklearn, shortcuts=(CrudPlugin(log_sklearn), CrudPlugin(register_sklearn))
     ),
 )
 

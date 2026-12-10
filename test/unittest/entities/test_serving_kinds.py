@@ -7,7 +7,6 @@ from unittest.mock import Mock
 import pytest
 import requests
 from digitalhub.factory.entity import entity_factory
-from digitalhub.factory.registry import registry
 from digitalhub.plugins import ServeRun
 
 SERVING_KINDS = ("ollamaserve", "sglangserve", "teiserve")
@@ -41,7 +40,6 @@ def test_serving_kind_has_a_complete_family(kind) -> None:
     assert task.kind == f"{kind}+serve"
     assert isinstance(run, ServeRun)
     assert entity_factory.get_action_from_task_kind(kind, f"{kind}+serve") == "serve"
-    assert registry.get_shortcut(f"new_function_{kind}").__name__ == f"new_function_{kind}"
 
 
 def _running_service(kind: str) -> ServeRun:

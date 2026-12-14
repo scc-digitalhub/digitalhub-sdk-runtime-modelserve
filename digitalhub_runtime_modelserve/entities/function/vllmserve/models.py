@@ -4,9 +4,9 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel
+from digitalhub.plugins import SectionModel
 
 
-class VLLMAdapter(BaseModel):
+class VLLMAdapter(SectionModel):
     url: str | None = None
     name: str | None = None

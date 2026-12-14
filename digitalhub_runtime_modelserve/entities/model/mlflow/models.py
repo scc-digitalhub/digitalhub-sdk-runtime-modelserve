@@ -4,10 +4,10 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel
+from digitalhub.plugins import SectionModel
 
 
-class Signature(BaseModel):
+class Signature(SectionModel):
     """MLflow model signature."""
 
     inputs: str | None = None
@@ -18,7 +18,7 @@ class Signature(BaseModel):
         return self.model_dump()
 
 
-class Dataset(BaseModel):
+class Dataset(SectionModel):
     """MLflow model dataset."""
 
     name: str | None = None

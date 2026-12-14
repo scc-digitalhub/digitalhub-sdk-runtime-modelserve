@@ -6,8 +6,7 @@ from __future__ import annotations
 
 import typing
 
-from digitalhub.plugins import register_base_model
-from digitalhub.utils.types import SourcesOrListOfSources
+from digitalhub.plugins import SourcesOrListOfSources, register_base_model
 
 from digitalhub_runtime_modelserve.entities._commons.enums import EntityKinds
 

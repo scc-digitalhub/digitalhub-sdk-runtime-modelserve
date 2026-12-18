@@ -173,7 +173,11 @@ _models = (
         EntityKinds.MODEL_MLFLOW, ModelSpecMlflow, shortcuts=(CrudPlugin(log_mlflow), CrudPlugin(register_mlflow))
     ),
     ModelDef(
-        EntityKinds.MODEL_OLLAMA, MaterialSpec, status=ModelStatusOllama, shortcuts=(CrudPlugin(register_ollama),)
+        EntityKinds.MODEL_OLLAMA,
+        MaterialSpec,
+        status=ModelStatusOllama,
+        shortcuts=(CrudPlugin(register_ollama),),
+        schemes=("ollama",),
     ),
     ModelDef(
         EntityKinds.MODEL_SKLEARN, ModelSpecSklearn, shortcuts=(CrudPlugin(log_sklearn), CrudPlugin(register_sklearn))
